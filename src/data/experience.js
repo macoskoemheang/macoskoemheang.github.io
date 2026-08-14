@@ -1,0 +1,42 @@
+export const EXPERIENCE = [
+  {
+    hash: "f3a91c2",
+    tc: "06/2025 — Present",
+    role: "Senior Android Developer",
+    org: "Wing Bank (Cambodia) Plc — Phnom Penh, Cambodia",
+    desc: "Rejoined Wing Bank to build the LOS (Loan Origination System) application from the ground up, covering Car, Moto, Secured, Consumer, and BNPL loan products end-to-end. Own the native Android architecture and UI in Jetpack Compose, integrating REST APIs across loan origination, underwriting, and approval workflows.",
+    stack: ["Kotlin", "Jetpack Compose", "Android", "REST APIs"],
+  },
+  {
+    hash: "9d24b7e",
+    tc: "06/2024 — 05/2025",
+    role: "Senior Mobile Developer (Android)",
+    org: "Loma Technology Co., Ltd — Phnom Penh, Cambodia",
+    desc: "Built live-streaming features on Google WebRTC, Agora, and Tencent SDKs, and shipped feature work across the company's E-Wallet, Coins & Stock, and Crypto applications. Streamlined the team's Jira ticket workflow, cutting average resolution time by 20%.",
+    stack: ["Kotlin", "WebRTC", "Agora SDK", "Tencent SDK"],
+  },
+  {
+    hash: "6c18a04",
+    tc: "06/2023 — 06/2024",
+    role: "Senior Mobile Developer (Flutter)",
+    org: "Dr TECH Co., Ltd — Phnom Penh, Cambodia",
+    desc: "Built voice and video calling/chat features while cutting the codebase by 20%. Optimized Azure SDK invocation on Android and iOS, reducing load times by 25%, and led a small team building consumer REST APIs that raised system interoperability by 40%.",
+    stack: ["Flutter", "Dart", "Azure SDK", "REST APIs"],
+  },
+  {
+    hash: "2e7f350",
+    tc: "07/2021 — 06/2023",
+    role: "Mobile Developer (Flutter & Android)",
+    org: "Wing Bank (Cambodia) Plc — Phnom Penh, Cambodia",
+    desc: "Continuously developed and tested the bank's Flutter application, integrated RESTful APIs and third-party libraries, and partnered with cross-functional teams — including a Loan application built from the ground up — through code review and delivery.",
+    stack: ["Flutter", "Android", "REST APIs", "Git"],
+  },
+  {
+    hash: "a108ff1",
+    tc: "09/2019 — 06/2020",
+    role: "Mobile Developer (Android)",
+    org: "IG Group Technology — Phnom Penh, Cambodia",
+    desc: "Built social platform features — post, comment, share, repost — and an e-commerce application, while managing task and process workflow with the team.",
+    stack: ["Android", "Kotlin"],
+  },
+];

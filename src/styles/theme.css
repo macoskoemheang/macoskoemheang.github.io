@@ -1,0 +1,483 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a121a;
+  --surface: rgba(20, 34, 46, 0.55);
+  --surface-solid: #101e29;
+  --surface-2: rgba(28, 46, 61, 0.65);
+  --line: rgba(234, 242, 245, 0.09);
+  --line-strong: rgba(234, 242, 245, 0.16);
+  --text: #eaf2f5;
+  --text-dim: #8aa0ac;
+  --accent: #43d9c3;
+  --accent-2: #7c9cff;
+  --accent-warm: #ffb020;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.pf-root {
+  background: radial-gradient(60% 50% at 15% 0%, rgba(67, 217, 195, 0.1), transparent 60%),
+    radial-gradient(50% 40% at 100% 10%, rgba(124, 156, 255, 0.08), transparent 60%), var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  min-height: 100%;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.pf-display {
+  font-family: "Space Grotesk", sans-serif;
+}
+.pf-mono {
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.02em;
+}
+
+.pf-grad-text {
+  background: linear-gradient(100deg, var(--text) 20%, var(--accent) 60%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pf-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  z-index: 5;
+}
+.pf-scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.012) 0px,
+    rgba(255, 255, 255, 0.012) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+}
+
+.pf-progress-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.04);
+}
+.pf-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 12px rgba(67, 217, 195, 0.6);
+  transition: width 0.08s linear;
+}
+.pf-progress-head {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px var(--accent), 0 0 2px #fff;
+  transition: left 0.08s linear;
+}
+
+.pf-tally {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-warm);
+  box-shadow: 0 0 8px var(--accent-warm);
+  animation: pf-blink 1.6s ease-in-out infinite;
+}
+@keyframes pf-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.pf-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.05em;
+  margin-left: 2px;
+  background: var(--accent);
+  vertical-align: text-bottom;
+  animation: pf-blink 1s step-end infinite;
+}
+
+.pf-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 6px 12px 6px 10px;
+}
+
+.pf-window {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+}
+.pf-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+.pf-window-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.pf-file-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  margin: -24px -24px 18px;
+}
+
+.pf-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong) 15%, var(--line-strong) 85%, transparent);
+}
+.pf-divider::after {
+  content: "";
+  position: absolute;
+  top: -1.5px;
+  left: 0;
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(67, 217, 195, 0.6);
+  opacity: 0;
+  animation: pf-sweep 7s ease-in-out infinite;
+}
+@keyframes pf-sweep {
+  0%,
+  100% {
+    left: 0;
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.7;
+  }
+  50% {
+    left: calc(100% - 28px);
+    opacity: 0.7;
+  }
+  92% {
+    opacity: 0.7;
+  }
+}
+
+.pf-glass {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+}
+
+.pf-card {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+  transition: transform 0.12s ease-out, border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+.pf-card:hover {
+  border-color: rgba(67, 217, 195, 0.45);
+  background: var(--surface-2);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(67, 217, 195, 0.08);
+}
+.pf-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(67, 217, 195, 0.5), transparent 40%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.pf-card:hover::before {
+  opacity: 1;
+}
+
+.pf-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(280px circle at var(--mx) var(--my), rgba(67, 217, 195, 0.16), transparent 70%);
+  transition: opacity 0.35s ease;
+}
+.pf-card:hover .pf-spotlight {
+  opacity: 1;
+}
+
+.pf-chip {
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+}
+
+.pf-thumb {
+  position: relative;
+  height: 104px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px 12px;
+}
+.pf-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 8px);
+}
+.pf-thumb-metric {
+  position: relative;
+  z-index: 1;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: rgba(6, 14, 12, 0.85);
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.25);
+}
+
+.pf-tag-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+  margin-right: 6px;
+  animation: pf-blink 1.8s ease-in-out infinite;
+}
+
+.pf-btn {
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+.pf-btn-primary {
+  background: linear-gradient(120deg, var(--accent), #35c7b0);
+  color: #03211d;
+  box-shadow: 0 10px 30px -10px rgba(67, 217, 195, 0.55);
+  overflow: hidden;
+}
+.pf-btn-primary:hover {
+  box-shadow: 0 14px 36px -8px rgba(67, 217, 195, 0.75);
+}
+.pf-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+.pf-btn-primary:hover::after {
+  transform: translateX(120%);
+}
+.pf-btn-ghost {
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+.pf-btn-ghost:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(67, 217, 195, 0.25);
+}
+
+.pf-focus:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.pf-reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pf-reveal.pf-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.pf-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.pf-intro-exit {
+  opacity: 0;
+  transform: translateY(-16px);
+  pointer-events: none;
+}
+.pf-intro-line {
+  margin-bottom: 6px;
+}
+.pf-intro-line-inner {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+}
+@keyframes pf-type {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.pf-hero-item {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: pf-hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes pf-hero-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pf-hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 20%), rgba(67, 217, 195, 0.12), transparent 70%);
+}
+
+/* timeline (Experience) */
+.pf-timeline {
+  position: relative;
+  padding-left: 28px;
+}
+.pf-timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.pf-timeline-item {
+  position: relative;
+  padding-bottom: 40px;
+}
+.pf-timeline-item:last-child {
+  padding-bottom: 0;
+}
+.pf-timeline-dot {
+  position: absolute;
+  left: -28px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(67, 217, 195, 0.15), 0 0 12px rgba(67, 217, 195, 0.5);
+}
+
+/* testimonials */
+.pf-quote-mark {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 42px;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.35;
+  display: block;
+}
+.pf-avatar {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-tally,
+  .pf-bars span,
+  .pf-tag-dot,
+  .pf-divider::after,
+  .pf-hero-item {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .pf-btn-primary::after {
+    display: none;
+  }
+  .pf-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
