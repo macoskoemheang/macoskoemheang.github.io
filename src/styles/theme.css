@@ -460,11 +460,41 @@ html {
   color: var(--accent);
 }
 
+.pf-logos {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.pf-logo-float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0.55;
+  animation: pf-logo-drift ease-in-out infinite;
+}
+@keyframes pf-logo-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(4deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pf-tally,
   .pf-bars span,
   .pf-tag-dot,
   .pf-divider::after,
+  .pf-logo-float,
   .pf-hero-item {
     animation: none !important;
     opacity: 1 !important;

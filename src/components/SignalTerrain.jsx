@@ -9,6 +9,57 @@ const PARTICLE_COUNT = 220;
 const PARTICLE_Y_MIN = -1.2;
 const PARTICLE_Y_MAX = 3.6;
 
+function buildTower(height, baseRadius, tiers, segments = 6) {
+  const group = new THREE.Group();
+  const tierHeight = height / (tiers + 1);
+  let y = 0;
+  for (let i = 0; i < tiers; i++) {
+    const r0 = Math.max(baseRadius * (1 - i / tiers), 0.05);
+    const r1 = Math.max(baseRadius * (1 - (i + 1) / tiers), 0.02);
+    const geo = new THREE.CylinderGeometry(r1, r0, tierHeight, segments, 1, true);
+    const mesh = new THREE.Mesh(geo);
+    mesh.position.y = y + tierHeight / 2;
+    group.add(mesh);
+    y += tierHeight;
+  }
+  const tipHeight = tierHeight * 1.4;
+  const tipGeo = new THREE.ConeGeometry(baseRadius * 0.12, tipHeight, segments);
+  const tip = new THREE.Mesh(tipGeo);
+  tip.position.y = y + tipHeight / 2;
+  group.add(tip);
+  return group;
+}
+
+function buildAngkorWat(material) {
+  const temple = new THREE.Group();
+
+  const addTower = (x, z, height, baseRadius, tiers) => {
+    const tower = buildTower(height, baseRadius, tiers);
+    tower.position.set(x, 0, z);
+    temple.add(tower);
+  };
+
+  addTower(0, 0, 3.4, 0.85, 5);
+  addTower(1.9, 1.9, 1.9, 0.5, 4);
+  addTower(-1.9, 1.9, 1.9, 0.5, 4);
+  addTower(1.9, -1.9, 1.9, 0.5, 4);
+  addTower(-1.9, -1.9, 1.9, 0.5, 4);
+
+  const base1 = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.3, 5.2));
+  base1.position.y = -0.15;
+  temple.add(base1);
+
+  const base2 = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.3, 4.4));
+  base2.position.y = -0.45;
+  temple.add(base2);
+
+  temple.traverse((obj) => {
+    if (obj.isMesh) obj.material = material;
+  });
+
+  return temple;
+}
+
 function createGlowTexture() {
   const size = 64;
   const canvas = document.createElement("canvas");
@@ -113,6 +164,17 @@ export function SignalTerrain() {
     scene.add(particles);
     const particlePosAttr = particleGeo.attributes.position;
 
+    // Angkor Wat silhouette, glowing on the horizon
+    const templeMat = new THREE.MeshBasicMaterial({
+      color: 0xffb020,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.48,
+    });
+    const temple = buildAngkorWat(templeMat);
+    temple.position.set(0, -1.5, -9.2);
+    scene.add(temple);
+
     const pointer = { x: 0, y: 0 };
     const tilt = { x: 0, y: 0 };
     const onPointerMove = (e) => {
@@ -146,6 +208,9 @@ export function SignalTerrain() {
         particlePosAttr.setZ(i, particleBaseZ[i] + Math.cos(t * 0.5 + particlePhase[i]) * 0.4);
       }
       particlePosAttr.needsUpdate = true;
+
+      temple.rotation.y = Math.sin(t * 0.15) * 0.05;
+      templeMat.opacity = 0.46 + Math.sin(t * 0.6) * 0.08;
 
       tilt.x += (pointer.y * 0.08 - tilt.x) * 0.04;
       tilt.y += (pointer.x * 0.12 - tilt.y) * 0.04;
@@ -188,6 +253,10 @@ export function SignalTerrain() {
       particleGeo.dispose();
       particleMat.dispose();
       glowTexture.dispose();
+      temple.traverse((obj) => {
+        if (obj.isMesh) obj.geometry.dispose();
+      });
+      templeMat.dispose();
       renderer.dispose();
       if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement);
     };
