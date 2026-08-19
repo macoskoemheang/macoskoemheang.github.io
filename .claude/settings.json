@@ -3,7 +3,9 @@
     "allow": [
       "Bash(npx --yes playwright screenshot --color-scheme dark --wait-for-timeout 4500 http://localhost:5187/ /private/tmp/claude-1627051037/-Users-koemheang-am-Documents-Ref-Portfolio/982926d9-4243-44f7-ade4-21267eb55540/scratchpad/font-hero.png)",
       "Bash(npx --yes playwright screenshot --full-page --color-scheme dark --wait-for-timeout 4800 http://localhost:5187/ /private/tmp/claude-1627051037/-Users-koemheang-am-Documents-Ref-Portfolio/982926d9-4243-44f7-ade4-21267eb55540/scratchpad/font-full.png)",
-      "Bash(lsof -ti:5187 -sTCP:LISTEN)"
+      "Bash(lsof -ti:5187 -sTCP:LISTEN)",
+      "Bash(curl -s https://api.github.com/users/macoskoemheang)",
+      "Bash(curl -sL \"https://avatars.githubusercontent.com/u/281583884?v=4&s=256\" -o /Users/koemheang.am/Documents/Ref/Portfolio/public/favicon.png)"
     ]
   }
 }
