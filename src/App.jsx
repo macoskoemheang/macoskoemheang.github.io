@@ -5,7 +5,7 @@ import { GrainOverlay } from "./components/GrainOverlay";
 import { IntroBoot } from "./components/IntroBoot";
 import { SignalTerrain } from "./components/SignalTerrain";
 import { TechLogos } from "./components/TechLogos";
-import { LocationTag } from "./components/LocationTag";
+import { AngkorBackdrop } from "./components/AngkorBackdrop";
 import { SectionDivider } from "./components/SectionDivider";
 import { Header } from "./sections/Header";
 import { Hero } from "./sections/Hero";
@@ -23,8 +23,8 @@ export default function App() {
   return (
     <div className="pf-root">
       <IntroBoot />
+      <AngkorBackdrop />
       <SignalTerrain />
-      <LocationTag />
       <TechLogos />
       <ScrollProgressBar progress={scrollProgress} />
       <GrainOverlay />
