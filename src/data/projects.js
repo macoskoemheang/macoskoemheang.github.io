@@ -5,11 +5,11 @@ export const PROJECTS = [
     tag: "Banking",
     period: "2025 — Present",
     problem:
-      "Wing Bank needed one native app to originate five distinct loan products — Car, Moto, Secured, Consumer, and BNPL — each with its own eligibility rules, documents, and approval flow, previously handled through disconnected processes.",
+      "Wing Bank's district bankers needed one platform to process loans end-to-end across five distinct products — Car, Moto, Secured, Consumer, and BNPL — each with its own eligibility rules, documents, and approval flow, previously handled through disconnected processes.",
     approach:
-      "Architecting and building the app from the ground up in Kotlin and Jetpack Compose: a shared origination flow (KYC, document capture, credit checks) that flexes per loan type, wired to underwriting and approval APIs.",
+      "Built the system from scratch in Kotlin and Jetpack Compose, developing the full loan lifecycle — customer onboarding, KYC and document capture, credit checks, underwriting, approval, and loan disbursement — on a shared flow that flexes per loan type.",
     impact:
-      "Gives loan officers and applicants one consistent app to originate any of the bank's five loan products, replacing fragmented, product-specific workflows.",
+      "Gives district bankers one consistent platform to take any of the bank's loan products from customer onboarding to disbursement, replacing fragmented, product-specific workflows.",
     stack: ["Kotlin", "Jetpack Compose", "Android", "REST APIs"],
   },
   {

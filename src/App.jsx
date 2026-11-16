@@ -13,6 +13,7 @@ import { About } from "./sections/About";
 import { Skills } from "./sections/Skills";
 import { Experience } from "./sections/Experience";
 import { Work } from "./sections/Work";
+import { OpenSource } from "./sections/OpenSource";
 import { Contact } from "./sections/Contact";
 import { Footer } from "./sections/Footer";
 
@@ -38,6 +39,8 @@ export default function App() {
       <Experience />
       <SectionDivider />
       <Work />
+      <SectionDivider />
+      <OpenSource />
       <SectionDivider />
       <Contact />
       <Footer timecode={timecode} />

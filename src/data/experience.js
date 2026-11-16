@@ -2,10 +2,10 @@ export const EXPERIENCE = [
   {
     hash: "f3a91c2",
     tc: "06/2025 — Present",
-    role: "Senior Android Developer",
-    org: "Wing Bank (Cambodia) Plc — Phnom Penh, Cambodia",
-    desc: "Rejoined Wing Bank to build the LOS (Loan Origination System) application from the ground up, covering Car, Moto, Secured, Consumer, and BNPL loan products end-to-end. Own the native Android architecture and UI in Jetpack Compose, integrating REST APIs across loan origination, underwriting, and approval workflows.",
-    stack: ["Kotlin", "Jetpack Compose", "Android", "REST APIs"],
+    role: "Senior Mobile Developer",
+    org: "Wing Bank Co., Ltd. — Phnom Penh, Cambodia",
+    desc: "Working on the Loan Origination System (LOS), the platform district bankers use to process loans. Built the project from scratch and developed the full loan lifecycle, from customer onboarding to loan disbursement, across Car, Moto, Secured, Consumer, and BNPL loan products. Own the native Android architecture and UI in Jetpack Compose, integrate REST APIs across origination, underwriting, and approval workflows, manage the team's Jira tickets for timely issue resolution, and enforce code quality and compliance through SonarQube.",
+    stack: ["Kotlin", "Jetpack Compose", "Android", "REST APIs", "SonarQube"],
   },
   {
     hash: "9d24b7e",
@@ -20,7 +20,7 @@ export const EXPERIENCE = [
     tc: "06/2023 — 06/2024",
     role: "Senior Mobile Developer (Flutter)",
     org: "Dr TECH Co., Ltd — Phnom Penh, Cambodia",
-    desc: "Built voice and video calling/chat features while cutting the codebase by 20%. Optimized Azure SDK invocation on Android and iOS, reducing load times by 25%, and led a small team building consumer REST APIs that raised system interoperability by 40%.",
+    desc: "Built voice and video calling/chat features while cutting the codebase by 20%. Optimized Azure SDK invocation on Android and iOS, reducing load times by 25%, and led a small team building consumer REST APIs that raised system interoperability by 40%. Improved integration practices to increase deployment frequency by 50%, and managed Git version control to keep merges smooth and conflicts minimal.",
     stack: ["Flutter", "Dart", "Azure SDK", "REST APIs"],
   },
   {
@@ -28,7 +28,7 @@ export const EXPERIENCE = [
     tc: "07/2021 — 06/2023",
     role: "Mobile Developer (Flutter & Android)",
     org: "Wing Bank (Cambodia) Plc — Phnom Penh, Cambodia",
-    desc: "Continuously developed and tested the bank's Flutter application, integrated RESTful APIs and third-party libraries, and partnered with cross-functional teams — including a Loan application built from the ground up — through code review and delivery.",
+    desc: "Continuously developed and tested the bank's Flutter application, integrated RESTful APIs and third-party libraries, and partnered with business teams to ship components that drove production use. Resolved app defects by tracking down repeatable issues from bug reports, and contributed to code review and quality standards across teams — including a Loan application built from the ground up.",
     stack: ["Flutter", "Android", "REST APIs", "Git"],
   },
   {
