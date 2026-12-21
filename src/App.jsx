@@ -2,6 +2,7 @@ import { useTimecode } from "./hooks/useTimecode";
 import { useScrollProgress } from "./hooks/useScrollProgress";
 import { ScrollProgressBar } from "./components/ScrollProgressBar";
 import { GrainOverlay } from "./components/GrainOverlay";
+import { PixelTrail } from "./components/PixelTrail";
 import { IntroBoot } from "./components/IntroBoot";
 import { SignalTerrain } from "./components/SignalTerrain";
 import { TechLogos } from "./components/TechLogos";
@@ -29,6 +30,7 @@ export default function App() {
       <TechLogos />
       <ScrollProgressBar progress={scrollProgress} />
       <GrainOverlay />
+      <PixelTrail />
 
       <Header />
       <Hero />
